@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><title>入群综合审核测试</title>
+<style>
+body{font-family:sans-serif;background:#f4f7f6;padding:20px;line-height:1.6}
+.container{max-width:650px;margin:0 auto;background:#fff;padding:30px;border-radius:8px;box-shadow:0 4px 10px rgba(0,0,0,.1)}
+h1{text-align:center;font-size:22px;border-bottom:2px solid #333;padding-bottom:10px;margin-bottom:20px}
+h2{font-size:18px;color:#2980b9;border-left:4px solid #2980b9;padding-left:10px;margin-top:30px}
+.q{margin-bottom:25px;padding-bottom:15px;border-bottom:1px dashed #ccc}
+.t{font-weight:bold;margin-bottom:10px;color:#2c3e50}
+.o label{display:block;margin-bottom:8px;cursor:pointer}
+.h{color:#d9534f;font-size:13px;display:none}
+button{background:#27ae60;color:#fff;padding:15px;border:none;border-radius:4px;cursor:pointer;width:100%;font-weight:bold;font-size:16px;margin-top:20px}
+#r{margin-top:20px;padding:20px;background:#e8f5e9;border:1px solid #27ae60;border-radius:4px;text-align:center;color:#1e5631;display:none}
+</style>
+</head>
+<body>
+<div class="container">
+<h1>入群综合审核测试（满分 150 分）</h1>
+<form id="f">
+<h2>第一部分：技术能力考核（100分）</h2>
+<div class="q"><div class="t">1、年龄段 ( )</div><div class="o">
+<label><input type="radio" name="q1" value="A"> A. 12岁以下</label>
+<label><input type="radio" name="q1" value="B"> B. 12 - 15岁</label>
+<label><input type="radio" name="q1" value="C"> C. 16岁以上</label>
+</div></div>
+<div class="q"><div class="t">2、是否有独立PC设备 ( )</div><div class="o">
+<label><input type="radio" name="q2" value="A" onclick="chk()"> A. 有</label>
+<label><input type="radio" name="q2" value="B" onclick="chk()"> B. 无</label>
+</div></div>
+<div class="q" id="qb"><div class="t">3、PC操作权限 ( ) <span class="h" id="qh">(无电脑跳过)</span></div><div class="o">
+<label><input type="radio" name="q21" value="A"> A. 拥有管理员权限</label>
+<label><input type="radio" name="q21" value="B"> B. 受限用户</label>
+</div></div>
+<div class="q"><div class="t">4、安卓底层与环境 (多选)</div><div class="o">
+<label><input type="checkbox" name="q3" value="1"> 1. 懂 Root / 刷机</label>
+<label><input type="checkbox" name="q3" value="2"> 2. 熟练用虚拟机</label>
+<label><input type="checkbox" name="q3" value="3"> 3. 普通用户</label>
+</div></div>
+<div class="q"><div class="t">5、入群前编程基础 (多选)</div><div class="o">
+<label><input type="checkbox" name="q4" value="1"> 1. 懂点游戏脚本</label>
+<label><input type="checkbox" name="q4" value="2"> 2. 掌握 C/C++/Java</label>
+<label><input type="checkbox" name="q4" value="3"> 3. 零基础</label>
+</div></div>
+<div class="q"><div class="t">6、开发工具与检索 (多选)</div><div class="o">
+<label><input type="checkbox" name="q5" value="1"> 1. 常用B站/百度</label>
+<label><input type="checkbox" name="q5" value="2"> 2. 会科学上网</label>
+<label><input type="checkbox" name="q5" value="3"> 3. 用过AIDE/反编译</label>
+</div></div>
+<div class="q"><div class="t">7、网络协议与抓包 (单选)</div><div class="o">
+<label><input type="radio" name="q6" value="A"> A. 完全不懂</label>
+<label><input type="radio" name="q6" value="B"> B. 懂HTTP/HTTPS</label>
+<label><input type="radio" name="q6" value="C"> C. 熟练用Fiddler/Charles</label>
+</div></div>
+<div class="q"><div class="t">8、逆向与安全常识 (单选)</div><div class="o">
+<label><input type="radio" name="q7" value="A"> A. 没听过</label>
+<label><input type="radio" name="q7" value="B"> B. 懂静态/动态调试</label>
+<label><input type="radio" name="q7" value="C"> C. 用过IDA/JADX</label>
+</div></div>
+<div class="q"><div class="t">9、遇到报错第一反应 (单选)</div><div class="o">
+<label><input type="radio" name="q8" value="A"> A. 截图问大佬</label>
+<label><input type="radio" name="q8" value="B"> B. 百度搜报错</label>
+<label><input type="radio" name="q8" value="C"> C. 去Google查纯英文</label>
+</div></div>
+<div class="q"><div class="t">10、长远技术目标 (多选)</div><div class="o">
+<label><input type="checkbox" name="q9" value="1"> 1. 白嫖工具</label>
+<label><input type="checkbox" name="q9" value="2"> 2. 写自动化脚本</label>
+<label><input type="checkbox" name="q9" value="3"> 3. 深入逆向/漏洞</label>
+</div></div>
+<h2>第二部分：入群意向与规矩（50分）</h2>
+<div class="q"><div class="t">11、加群主要目的 (多选)</div><div class="o">
+<label><input type="checkbox" name="g1" value="1"> 1. 学习技术</label>
+<label><input type="checkbox" name="g1" value="2"> 2. 找大佬帮忙</label>
+<label><input type="checkbox" name="g1" value="3"> 3. 发广告/卖挂</label>
+</div></div>
+<div class="q"><div class="t">12、遇人发广告你会？(单选)</div><div class="o">
+<label><input type="radio" name="g2" value="A"> A. 点开看看</label>
+<label><input type="radio" name="g2" value="B"> B. 举报</label>
+<label><input type="radio" name="g2" value="C"> C. 跟着发</label>
+</div></div>
+<div class="q"><div class="t">13、正确提问姿势？(单选)</div><div class="o">
+<label><input type="radio" name="g3" value="A"> A. 问“有没有人懂”</label>
+<label><input type="radio" name="g3" value="B"> B. 截图+说明已尝试方法</label>
+<label><input type="radio" name="g3" value="C"> C. 私聊疯狂弹窗</label>
+</div></div>
+<div class="q"><div class="t">14、对群文件源码的态度？(单选)</div><div class="o">
+<label><input type="radio" name="g4" value="A"> A. 尊重版权自己学习</label>
+<label><input type="radio" name="g4" value="B"> B. 改名说是原创</label>
+<label><input type="radio" name="g4" value="C"> C. 拿去卖钱</label>
+</div></div>
+<div class="q"><div class="t">15、禁止伸手白嫖，能接受吗？(单选)</div><div class="o">
+<label><input type="radio" name="g5" value="A"> A. 能接受</label>
+<label><input type="radio" name="g5" value="B"> B. 不能</label>
+</div></div>
+<button type="button" onclick="calc()">提交答卷，查看审核结果</button>
+<div id="r"></div>
+</form>
+</div>
+<script>
+function chk(){var v=document.querySelector('input[name="q2"]:checked').value;var b=document.getElementById('qb');var h=document.getElementById('qh');var i=document.querySelectorAll('input[name="q21"]');if(v==='A'){b.style.opacity='1';h.style.display='none';i.forEach(x=>x.disabled=false)}else{b.style.opacity='0.6';h.style.display='inline';i.forEach(x=>{x.checked=false;x.disabled=true})}}
+function calc(){
+let tech=0,group=0;
+let q1=document.querySelector('input[name="q1"]:checked');if(q1){if(q1.value==='A')tech+=10;else if(q1.value==='B')tech+=8;else tech+=5;}
+let q2=document.querySelector('input[name="q2"]:checked');if(q2&&q2.value==='A')tech+=5;
+if(q2&&q2.value==='A'){let q21=document.querySelector('input[name="q21"]:checked');if(q21){if(q21.value==='A')tech+=5;else tech+=2;}}
+let q3=Array.from(document.querySelectorAll('input[name="q3"]:checked')).map(e=>e.value);if(q3.includes('1')&&q3.includes('2'))tech+=15;else if(q3.includes('1')||q3.includes('2'))tech+=8;
+let q4=Array.from(document.querySelectorAll('input[name="q4"]:checked')).map(e=>e.value);if(q4.includes('2')&&!q4.includes('3'))tech+=15;else if(q4.includes('1')&&!q4.includes('2'))tech+=5;
+let q5=Array.from(document.querySelectorAll('input[name="q5"]:checked')).map(e=>e.value);if(q5.includes('1'))tech+=3;if(q5.includes('2'))tech+=5;if(q5.includes('3'))tech+=7;
+let q6=document.querySelector('input[name="q6"]:checked');if(q6){if(q6.value==='B')tech+=4;else if(q6.value==='C')tech+=10;}
+let q7=document.querySelector('input[name="q7"]:checked');if(q7){if(q7.value==='B')tech+=4;else if(q7.value==='C')tech+=10;}
+let q8=document.querySelector('input[name="q8"]:checked');if(q8){if(q8.value==='B')tech+=2;else if(q8.value==='C')tech+=5;}
+let q9=Array.from(document.querySelectorAll('input[name="q9"]:checked')).map(e=>e.value);if(q9.includes('3'))tech+=10;else if(q9.includes('2'))tech+=6;else if(q9.includes('1')&&q9.length===1)tech+=2;
+let g1=Array.from(document.querySelectorAll('input[name="g1"]:checked')).map(e=>e.value);if(g1.includes('1')&&!g1.includes('3'))group+=10;
+let g2=document.querySelector('input[name="g2"]:checked');if(g2&&g2.value==='B')group+=10;
+let g3=document.querySelector('input[name="g3"]:checked');if(g3&&g3.value==='B')group+=10;
+let g4=document.querySelector('input[name="g4"]:checked');if(g4&&g4.value==='A')group+=10;
+let g5=document.querySelector('input[name="g5"]:checked');if(g5&&g5.value==='A')group+=10;
+let total=tech+group;let r=document.getElementById('r');r.style.display='block';let msg='';
+if(group<30)msg='<span style="color:red">【直接拒绝】入群意向极差，疑似广告号。</span>';
+else if(total>=120)msg='<span style="color:green">【直接通过】技术大佬且人品过关，核心骨干！</span>';
+else if(total>=80)msg='<span style="color:blue">【审核通过】有潜力且守规矩，可放入交流。</span>';
+else msg='<span style="color:orange">【观察待定】技术偏弱但态度端正，可放新手群。</span>';
+r.innerHTML='<b>技术得分：'+tech+' / 100 分</b><br><b>规矩得分：'+group+' / 50 分</b><hr style="border:0;border-top:1px solid #ccc;margin:10px 0">总得分：<span style="font-size:26px;color:#d32f2f">'+total+'</span> 分<br><br>'+msg;r.scrollIntoView({behavior:'smooth'});}
+</script>
+</body>
+</html>
